@@ -1,0 +1,17 @@
+User-Agent: *
+Disallow: /page60314399.html
+Disallow: /offerelena
+Disallow: /page70411757.html
+Disallow: /cooki
+Disallow: /tilda/form*
+Disallow: /tilda/rec*
+Disallow: /tilda/click*
+Disallow: /tilda/scroll*
+Disallow: /tilda/popup*
+Disallow: /tilda/cart*
+Disallow: /tilda/product*
+Disallow: /tilda/event*
+Disallow:
+
+
+Sitemap: http://elenavorobueva.tilda.ws/sitemap.xml

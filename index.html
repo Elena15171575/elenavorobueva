@@ -575,5 +575,17 @@ window.tildastatcookie='no';(function(d,w,k,o,g) {var n=d.getElementsByTagName(o
     }
   }
 </style>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.tn-atom').forEach(function (el) {
+      if (el.textContent.trim() === 'Сайтлайм') {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', function () {
+          window.open('https://saitlaim.ru', '_blank', 'noopener');
+        });
+      }
+    });
+  });
+</script>
 
 </body> </html>

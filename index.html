@@ -393,5 +393,147 @@ window.tildastatcookie='no';(function(d,w,k,o,g) {var n=d.getElementsByTagName(o
     });
   });
 </script>
+<style>
+  /* Скрываем стандартные красные плашки ошибок Тильды */
+  .t-form__errorbox-bottom,
+  .t-form__errorbox-middle,
+  .t-form__errorbox-wrapper,
+  .js-errorbox-all,
+  .t-input-error {
+    display: none !important;
+  }
+
+  /* Всплывающее окно с сообщением, что сайт является образцом */
+  .saitlaim-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .saitlaim-modal-overlay.active {
+    display: flex;
+    animation: modalFadeIn 0.25s ease forwards;
+  }
+  .saitlaim-modal-box {
+    max-width: 440px;
+    width: 100%;
+    background: linear-gradient(145deg, #ffffff 0%, #f4fcec 100%);
+    border: 2px solid #47922d;
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    color: #1e1e1e;
+    font-family: 'Ubuntu', Arial, sans-serif;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    position: relative;
+  }
+  .saitlaim-modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #205615;
+  }
+  .saitlaim-modal-text {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 22px;
+    color: #333333;
+  }
+  .saitlaim-modal-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #afee81 0%, #ff5e62 100%);
+    color: #1e1e1e;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .saitlaim-modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 94, 98, 0.35);
+  }
+  .saitlaim-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #666;
+    cursor: pointer;
+  }
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+
+<!-- Модальное окно уведомления -->
+<div class="saitlaim-modal-overlay" id="saitlaimSampleModal">
+  <div class="saitlaim-modal-box">
+    <button type="button" class="saitlaim-modal-close" id="saitlaimModalClose" aria-label="Закрыть">&times;</button>
+    <div class="saitlaim-modal-title">Сайт является образцом</div>
+    <div class="saitlaim-modal-text">
+      Данное портфолио создано как демонстрационный образец.<br><br>
+      Если вы хотите заказать разработку сайта под ключ, свяжитесь, пожалуйста, напрямую со студией <strong>Сайтлайм</strong>.
+    </div>
+    <a href="https://saitlaim.ru" target="_blank" rel="noopener" class="saitlaim-modal-btn">Перейти на saitlaim.ru</a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('saitlaimSampleModal');
+    const closeBtn = document.getElementById('saitlaimModalClose');
+
+    // Обезвреживаем все формы Тильды на странице
+    document.querySelectorAll('form').forEach(function (form) {
+      form.classList.remove('js-form-proccess');
+      form.removeAttribute('data-formaction');
+      form.setAttribute('novalidate', 'novalidate');
+    });
+
+    function openSampleModal(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      if (modal) modal.classList.add('active');
+    }
+
+    // Перехватываем клик по кнопке отправки и отправку самой формы до скриптов Тильды
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.t-submit, .tn-form__submit button, form button[type="submit"]');
+      if (btn) {
+        openSampleModal(e);
+      }
+    }, true);
+
+    document.addEventListener('submit', function (e) {
+      if (e.target && e.target.tagName === 'FORM') {
+        openSampleModal(e);
+      }
+    }, true);
+
+    // Закрытие окна по крестику или клику мимо карточки
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        modal.classList.remove('active');
+      });
+    }
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+    }
+  });
+</script>
 
 </body> </html>

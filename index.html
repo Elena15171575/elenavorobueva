@@ -77,7 +77,67 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script>
   .falling-spheres-main .s8 { width: 64px;  height: 64px;  left: 18%; animation-duration: 6.0s; animation-delay: 4.8s; }
 </style>
 <!-- Анимация падающих жёлтых шаров: СТИЛИ (конец) -->
-  
+
+  <!-- Универсальная мобильная адаптация (начало) -->
+<style>
+  html, body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #allrecords {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  img, video, iframe, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Адаптация для планшетов и смартфонов */
+  @media screen and (max-width: 960px) {
+    .t-container, .t-container_100, .t-container_8 {
+      max-width: 100% !important;
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      box-sizing: border-box !important;
+    }
+
+    .t-col {
+      max-width: 100% !important;
+    }
+  }
+
+  /* Адаптация для узких экранов смартфонов */
+  @media screen and (max-width: 480px) {
+    .cookie-sphere-wrap {
+      right: 12px !important;
+      bottom: 12px !important;
+    }
+
+    .cookie-sphere {
+      width: 185px !important;
+      height: 185px !important;
+      padding: 16px !important;
+    }
+
+    .cookie-sphere p {
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+      margin-bottom: 8px !important;
+    }
+
+    .cookie-sphere-btn {
+      padding: 7px 22px !important;
+      font-size: 13px !important;
+    }
+  }
+</style>
+<!-- Универсальная мобильная адаптация (конец) -->
+
 </head>
   
   <body class="t-body" style="margin:0;">

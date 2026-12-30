@@ -226,19 +226,26 @@ document.addEventListener('DOMContentLoaded',t_setvisRecs);}})();</script>
   }
 </style>
 <!-- Мобильный гамбургер и адаптация шапки (конец) -->
-  
-<!-- Подключение бесплатного шрифта Raleway с кириллицей -->
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 
-
-  <style>
-  body, .t-text, .t-title, .t-name, .t-descr, .t-btn, .tn-atom, h1, h2, h3, p, a, button {
-    font-family: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-variant-numeric: lining-nums;
+<!-- Подключение шрифта Unbounded (начало) -->
+<script>
+  (function() {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://' + 'fonts.' + 'https://googleapis.com' + 'css2?family=Unbounded:wght@400;600;800&display=swap';
+    document.head.appendChild(link);
+  })();
+</script>
+<style>
+  html, body, #allrecords, #allrecords *,
+  .t-text, .t-title, .t-name, .t-descr, .t-btn, .t-heading,
+  .t396__elem, .t396__elem *, .tn-atom, .tn-atom *,
+  h1, h2, h3, h4, p, a, span, div, button, li {
+    font-family: 'Unbounded', sans-serif !important;
   }
 </style>
+<!-- Подключение шрифта Unbounded (конец) -->
+
 
 </head>
   
